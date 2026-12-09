@@ -1,0 +1,9 @@
+[
+  {
+    "testTitle": "TC-03 fifth failed attempt locks the account",
+    "error": "Expected substring: \"locked for 15 minutes\"\nPOST /auth/login responded HTTP 401",
+    "log": "attachments: trace.zip",
+    "browser": "chromium",
+    "build": "rc1"
+  }
+]

@@ -48,10 +48,12 @@ Use a real model by changing `.env.local` (copy it to `apps/web/.env.local` for 
 ### From the terminal
 
 ```bash
-npm run pipeline -- ../../examples/requirements/login.md
+npm run pipeline -- ../../examples/requirements/login.md --out ./out
+# with client context and failed CI runs:
+# npm run pipeline -- req.md --context context.md --failures failures.json --stop-after test-designer
 ```
 
-Writes every artifact to `packages/core/out/artifacts.json` and the generated Playwright suite to `packages/core/out/playwright/`.
+Writes `report.md`, every artifact to `packages/core/out/artifacts.json` and the generated Playwright suite to `packages/core/out/playwright/`.
 
 ### From code
 
@@ -92,7 +94,7 @@ examples/requirements/  sample requirements
 docs/                   architecture and the chapter-by-chapter map
 ```
 
-See [docs/architecture.md](docs/architecture.md) for how an agent works and [docs/book-map.md](docs/book-map.md) for the chapter each part belongs to.
+See [docs/architecture.md](docs/architecture.md) for how an agent works, [docs/book-map.md](docs/book-map.md) for the chapter each part belongs to, and [docs/consulting.md](docs/consulting.md) to use it with clients (one private workspace per client).
 
 ## License
 
