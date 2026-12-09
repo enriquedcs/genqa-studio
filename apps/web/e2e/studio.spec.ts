@@ -14,8 +14,8 @@ test("the Requirements Analyst turns a requirement into stories and risks", asyn
   await page.goto("/modules/requirements");
   await page.getByRole("button", { name: "Run Requirements Analyst" }).click();
   const artifact = page.getByTestId("artifact-requirements-analyst");
-  await expect(artifact.getByText("US-01")).toBeVisible();
-  await expect(artifact.getByRole("cell", { name: "R-02" })).toBeVisible();
+  await expect(artifact.getByText("US-01", { exact: true })).toBeVisible();
+  await expect(artifact.getByRole("cell", { name: "R-02", exact: true })).toBeVisible();
 });
 
 test("the Static Tester flags vague words found by code", async ({ page }) => {
@@ -23,7 +23,7 @@ test("the Static Tester flags vague words found by code", async ({ page }) => {
   await page.getByRole("button", { name: "Run Static Tester" }).click();
   const artifact = page.getByTestId("artifact-static-tester");
   await expect(artifact.getByText("Testability 62/100")).toBeVisible();
-  await expect(artifact.getByRole("cell", { name: '"user-friendly"' })).toBeVisible();
+  await expect(artifact.getByRole("cell", { name: '"user-friendly"', exact: true })).toBeVisible();
 });
 
 test("the full pipeline produces Playwright code and a bug report", async ({ page }) => {
