@@ -1,0 +1,18 @@
+{
+  "name": "genqa-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The software testing lifecycle run by a crew of AI agents: requirements, static testing, test architecture, test plan, test cases, Playwright automation, peer review and bug reports.",
+  "license": "MIT",
+  "workspaces": ["packages/*", "apps/*"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "npm run dev -w @genqa/web",
+    "build": "npm run build -w @genqa/web",
+    "start": "npm run start -w @genqa/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test -w @genqa/core",
+    "test:e2e": "npm run test:e2e -w @genqa/web",
+    "pipeline": "npm run pipeline -w @genqa/core --"
+  }
+}

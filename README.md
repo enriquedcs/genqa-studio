@@ -1,0 +1,99 @@
+# GenQA Studio
+
+**The software testing lifecycle, run by a crew of AI agents and approved by a human.**
+
+From a raw requirement to user stories, static review, test architecture, a risk-based test plan, test cases, Playwright code, peer review and bug reports — each step done by a specialized agent, checked by code, and approved by you.
+
+> Companion code for the book **GenQA Fundamentals** (working title) by Enrique A. De Coss.
+
+```mermaid
+flowchart LR
+    A[📋 Requirements] --> B[🔍 Static testing] --> C[🏛️ Test architecture] --> D[🗺️ Test plan]
+    D --> E[🧪 Test cases] --> F[🤖 Automation] --> G[🧐 Peer review] --> H{{👤 You approve}}
+    X[/Failed CI run/] --> I[🐞 Bug report] --> H
+```
+
+## Modules
+
+| Module | Agent | Testing fundamental | Output |
+|---|---|---|---|
+| Requirements | Requirements Analyst | Requirements analysis | User stories, Given/When/Then criteria, business rules, risk map |
+| Static Testing | Static Tester | Static testing | Ambiguities, gaps, contradictions, testability score |
+| Test Architecture | Test Architect | Test architecture | Test pyramid, tooling, patterns, data, environments, CI stages |
+| Test Plan | Test Planner | Test planning | Risk-based plan, entry and exit criteria, roles |
+| Test Cases | Test Designer | Test design techniques | Traceable cases (EP, BVA, decision tables, state transitions) |
+| Automation | Automation Engineer | Test automation | Playwright + TypeScript, Page Objects, fixtures, quality gates |
+| Peer Review | Peer Reviewer | Reviews | Findings and a verdict where code has the last word |
+| Bug Reporter | Bug Reporter | Defect management | Classified, reproducible bug report with evidence |
+
+## Quick start
+
+```bash
+git clone https://github.com/enriquedcs/genqa-studio.git
+cd genqa-studio
+npm install
+cp .env.example .env.local   # GENQA_PROVIDER=mock works without any API key
+npm run dev                  # http://localhost:3000
+```
+
+Use a real model by changing `.env.local` (copy it to `apps/web/.env.local` for the web app):
+
+| Provider | Settings |
+|---|---|
+| Mock (default) | `GENQA_PROVIDER=mock` |
+| Claude | `GENQA_PROVIDER=anthropic`, `ANTHROPIC_API_KEY=...` |
+| OpenAI or any compatible API | `GENQA_PROVIDER=openai`, `OPENAI_API_KEY=...`, optional `OPENAI_BASE_URL` |
+| Local model | `GENQA_PROVIDER=ollama`, `GENQA_MODEL=qwen2.5-coder:7b` |
+
+### From the terminal
+
+```bash
+npm run pipeline -- ../../examples/requirements/login.md
+```
+
+Writes every artifact to `packages/core/out/artifacts.json` and the generated Playwright suite to `packages/core/out/playwright/`.
+
+### From code
+
+```ts
+import { Orchestrator, createProvider } from "@genqa/core";
+
+const result = await new Orchestrator(createProvider(), {
+  approve: (agentId, run) => run.checks.every((c) => c.passed || c.severity === "warning"),
+}).run({ requirement: "Users log in with email and password..." });
+```
+
+### HTTP API
+
+| Endpoint | Body | Returns |
+|---|---|---|
+| `POST /api/agents/:agentId` | `{ "requirement": "..." }` or, for `bug-reporter`, `{ "failure": { "testTitle", "error", "log" } }` | The agent's run and the runs it built on |
+| `POST /api/pipeline` | `{ "requirement", "techStack?", "failures?" }` | NDJSON stream of pipeline events |
+
+## Tests
+
+```bash
+npm test          # unit tests of the agents and the orchestrator (mock provider)
+npm run test:e2e  # Playwright tests of the studio itself
+```
+
+## Project layout
+
+```
+packages/core/          multi-agent engine (no runtime dependencies)
+  src/agents/           one file per agent
+  src/llm/              Anthropic, OpenAI, Ollama and Mock providers
+  src/orchestrator.ts   runs the lifecycle and emits events
+apps/web/               Next.js studio and API
+  app/modules/[module]  one page per module
+  app/studio            the whole crew, streamed
+  e2e/                  Playwright tests of the studio
+examples/requirements/  sample requirements
+docs/                   architecture and the chapter-by-chapter map
+```
+
+See [docs/architecture.md](docs/architecture.md) for how an agent works and [docs/book-map.md](docs/book-map.md) for the chapter each part belongs to.
+
+## License
+
+MIT © Enrique A. De Coss. Happy Bug Hunting!
