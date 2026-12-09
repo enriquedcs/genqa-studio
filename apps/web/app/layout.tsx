@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </nav>
         <main>{children}</main>
         <footer className="footer">
-          The model proposes, code checks, the human decides. · Companion code for the book.
+          AI drafts, code verifies, you sign off. · Companion code for the book.
         </footer>
       </body>
     </html>

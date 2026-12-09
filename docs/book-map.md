@@ -6,7 +6,7 @@ Each chapter teaches one testing fundamental the way a senior tester does it, th
 |---|---|---|---|
 | **Part 1 — Foundations** | | | |
 | 1 | Testing in the Age of GenAI | The seven testing principles, revisited | — |
-| 2 | A Tour of GenQA Studio | Setup, the mock model, "the model proposes, code checks, you decide" | `apps/web`, `.env.example` |
+| 2 | A Tour of GenQA Studio | Setup, the mock model, "AI drafts, code verifies, you sign off" | `apps/web`, `.env.example` |
 | 3 | How a Testing Agent Thinks | Prompts, structured output, validation and retries | `src/agent.ts`, `src/validate.ts`, `src/llm/` |
 | **Part 2 — Quality Starts in the Requirement** | | | |
 | 4 | From Requirement to Testable Stories | User stories, Given/When/Then, risk analysis | `agents/requirements-analyst.ts` |
@@ -17,7 +17,7 @@ Each chapter teaches one testing fundamental the way a senior tester does it, th
 | 8 | Test Design Techniques | EP, BVA, decision tables, state transitions, traceability | `agents/test-designer.ts` |
 | **Part 4 — Automation and Feedback** | | | |
 | 9 | Automation Fundamentals with Playwright | Page Objects, fixtures, locators, quality gates | `agents/automation-engineer.ts` |
-| 10 | Reviews: Who Checks the Tests? | Peer review, oracles, maintainability | `agents/peer-reviewer.ts` |
+| 10 | Reviewing Tests Like Code | Peer review, oracles, maintainability | `agents/peer-reviewer.ts` |
 | 11 | Bug Reports That Get Fixed | Defect lifecycle, severity vs priority, triage | `agents/bug-reporter.ts` |
 | **Part 5 — The Studio in Your Team** | | | |
 | 12 | Running the Whole Crew | Orchestration, human gates, streaming | `src/orchestrator.ts`, `app/studio` |

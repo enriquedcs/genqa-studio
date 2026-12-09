@@ -45,15 +45,15 @@ export default function Home() {
 
       <section className="principles">
         <div>
-          <h3>Model proposes</h3>
+          <h3>AI drafts</h3>
           <p>Each agent drafts one artifact of the testing lifecycle as structured JSON.</p>
         </div>
         <div>
-          <h3>Code checks</h3>
+          <h3>Code verifies</h3>
           <p>Traceability, the test pyramid, quality gates and evidence are verified by code, not by the model.</p>
         </div>
         <div>
-          <h3>Human decides</h3>
+          <h3>You sign off</h3>
           <p>You review, edit and approve. The test lead is still the one who signs the release.</p>
         </div>
       </section>

@@ -1,8 +1,8 @@
 /**
  * Tiny, dependency-free validation helpers.
  *
- * The rule of the studio: the model proposes, code checks, the human decides.
- * These helpers are the "code checks" part for the shape of each artifact.
+ * The rule of the studio: AI drafts, code verifies, you sign off.
+ * These helpers are the "code verifies" part for the shape of each artifact.
  */
 
 export class ValidationError extends Error {

@@ -54,7 +54,7 @@ export function codeReviewFindings(input: ReviewInput): ReviewFinding[] {
 export const peerReviewer: AgentDefinition<ReviewInput, PeerReview> = {
   id: "peer-reviewer",
   name: "Peer Reviewer",
-  role: "a senior QA reviewer who checks the work of the other agents before a human approves it",
+  role: "a senior QA reviewer who reviews the crew's test cases and code like a pull request, before a human signs off",
   description: "Reviews test cases and automation for coverage gaps, weak oracles, duplication and maintainability.",
   instructions: `Review the test design and the automation the way a senior tester reviews a colleague's pull request.
 Look for: missing coverage of stories or risks, weak or vague expected results, wrong priorities, duplicated cases,

@@ -11,7 +11,7 @@ export interface Check {
 }
 
 /**
- * The anatomy of a GenQA agent:
+ * The five building blocks of a GenQA agent:
  *  1. a role and instructions (the system prompt),
  *  2. a prompt built from the previous artifacts,
  *  3. a parser that turns JSON into a typed artifact,

@@ -2,7 +2,7 @@
 
 GenQA Studio has two parts:
 
-- **`packages/core`**: the multi-agent engine. No runtime dependencies. Eight agents, an orchestrator, a vendor-neutral model layer and the code checks.
+- **`packages/core`**: the multi-agent engine. No runtime dependencies. Eight agents, an orchestrator, a vendor-neutral model layer and the deterministic verifications.
 - **`apps/web`**: a Next.js app with one page per module, a Studio that runs the whole crew and streams its progress, and an HTTP API.
 
 ## The crew and the artifacts they hand to each other
@@ -17,13 +17,13 @@ flowchart LR
     TP --> TD["🧪 Test Designer<br/><small>techniques · traceability</small>"]
     TD --> AE["🤖 Automation Engineer<br/><small>Playwright + TS</small>"]
     TD --> PR
-    AE --> PR["🧐 Peer Reviewer<br/><small>code has the last word</small>"]
+    AE --> PR["🧐 Peer Reviewer<br/><small>like a PR review</small>"]
     CI[/"Failed CI run"/] --> BR["🐞 Bug Reporter<br/><small>classify · reproduce</small>"]
-    PR --> H{{"👤 Test lead approves"}}
+    PR --> H{{"👤 Test lead signs off"}}
     BR --> H
 ```
 
-## Anatomy of one agent
+## Inside one agent
 
 ```mermaid
 flowchart TB
@@ -49,4 +49,4 @@ Every agent is an `AgentDefinition` (see `packages/core/src/agent.ts`):
 
 ## Principle
 
-**The model proposes, code checks, the human decides.** Checks never silently fix the output; they are shown next to it so the test lead can decide.
+**AI drafts, code verifies, you sign off.** Checks never silently fix the output; they are shown next to it so the test lead can decide.

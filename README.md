@@ -9,7 +9,7 @@ From a raw requirement to user stories, static review, test architecture, a risk
 ```mermaid
 flowchart LR
     A[📋 Requirements] --> B[🔍 Static testing] --> C[🏛️ Test architecture] --> D[🗺️ Test plan]
-    D --> E[🧪 Test cases] --> F[🤖 Automation] --> G[🧐 Peer review] --> H{{👤 You approve}}
+    D --> E[🧪 Test cases] --> F[🤖 Automation] --> G[🧐 Peer review] --> H{{👤 You sign off}}
     X[/Failed CI run/] --> I[🐞 Bug report] --> H
 ```
 
@@ -23,7 +23,7 @@ flowchart LR
 | Test Plan | Test Planner | Test planning | Risk-based plan, entry and exit criteria, roles |
 | Test Cases | Test Designer | Test design techniques | Traceable cases (EP, BVA, decision tables, state transitions) |
 | Automation | Automation Engineer | Test automation | Playwright + TypeScript, Page Objects, fixtures, quality gates |
-| Peer Review | Peer Reviewer | Reviews | Findings and a verdict where code has the last word |
+| Peer Review | Peer Reviewer | Reviews | Findings and a verdict; blockers found by code always request changes |
 | Bug Reporter | Bug Reporter | Defect management | Classified, reproducible bug report with evidence |
 
 ## Quick start
