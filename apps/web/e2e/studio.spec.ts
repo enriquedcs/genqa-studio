@@ -28,6 +28,7 @@ test("the Static Tester flags vague words found by code", async ({ page }) => {
 
 test("the full pipeline produces Playwright code and a bug report", async ({ page }) => {
   await page.goto("/studio");
+  await page.getByLabel("Step by step: stop after each agent for my approval").uncheck();
   await page.getByRole("button", { name: "Run pipeline" }).click();
 
   await expect(page.getByTestId("stage-bug-reporter")).toHaveAttribute("data-state", "done");
@@ -39,6 +40,26 @@ test("the full pipeline produces Playwright code and a bug report", async ({ pag
 
   await page.getByTestId("stage-bug-reporter").click();
   await expect(page.getByRole("heading", { name: /Account is not locked/ })).toBeVisible();
+});
+
+test("step by step, the crew waits at the gate for a human decision", async ({ page }) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "Run pipeline" }).click();
+
+  const gate = page.getByRole("region", { name: "Human gate" });
+  await expect(gate).toBeVisible();
+  await expect(page.getByTestId("stage-requirements-analyst")).toHaveAttribute("data-state", "done");
+  await expect(page.getByTestId("stage-static-tester")).toHaveAttribute("data-state", "pending");
+
+  await gate.getByRole("button", { name: "Approve and continue" }).click();
+  await expect(page.getByTestId("stage-requirements-analyst")).toHaveAttribute("data-state", "approved");
+  await expect(page.getByTestId("stage-static-tester")).toHaveAttribute("data-state", "done");
+  await expect(page.getByTestId("artifact-static-tester")).toBeVisible();
+
+  await gate.getByRole("button", { name: "Reject and stop" }).click();
+  await expect(page.getByTestId("stage-static-tester")).toHaveAttribute("data-state", "rejected");
+  await expect(page.getByTestId("stage-test-architect")).toHaveAttribute("data-state", "pending");
+  await expect(page.getByRole("status")).toContainText("Stopped at the gate");
 });
 
 test("the API rejects an unknown agent", async ({ request }) => {
