@@ -4,7 +4,7 @@
 
 From a raw requirement to user stories, static review, test architecture, a risk-based test plan, test cases, Playwright code, peer review and bug reports — each step done by a specialized agent, checked by code, and approved by you.
 
-> Companion code for the book **GenQA Fundamentals** (working title) by Enrique A. De Coss.
+> Companion code for the book **GenQA Fundamentals: Software Testing Essentials with AI Agents** by Enrique A. De Coss.
 
 ```mermaid
 flowchart LR
