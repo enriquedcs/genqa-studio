@@ -124,7 +124,7 @@ export class Orchestrator {
     artifacts.analysis = a;
 
     if (has("static-tester")) {
-      const r = reuse(prev.staticReview) ?? (await step(staticTester, { requirement: input.requirement, analysis: a }));
+      const r = reuse(prev.staticReview) ?? (await step(staticTester, { requirement: input.requirement, analysis: a, context: input.context }));
       if (!r.ok) return fail(r);
       artifacts.staticReview = r.output;
     }

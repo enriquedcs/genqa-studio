@@ -151,3 +151,17 @@ describe("Bug Reporter", () => {
     assert.ok(run.checks.every((c) => c.passed));
   });
 });
+
+describe("static tester context", () => {
+  it("sends project context to the model when given", async () => {
+    const { MockProvider, runAgent, staticTester, MOCK_FIXTURES } = await import("../src/index");
+    const provider = new MockProvider();
+    await runAgent(staticTester, {
+      requirement: "Feature: Login",
+      analysis: MOCK_FIXTURES["requirements-analyst"] as any,
+      context: "Sessions expire after 8 hours of inactivity.",
+    }, provider);
+    const prompt = provider.calls[0].prompt;
+    if (!prompt.includes("Project context") || !prompt.includes("8 hours")) throw new Error("context missing from prompt");
+  });
+});
