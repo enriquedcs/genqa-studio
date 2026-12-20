@@ -19,7 +19,9 @@ export const testArchitect: AgentDefinition<ArchitectureInput, TestArchitecture>
   instructions: `Design a test architecture for this feature.
 Rules:
 - Distribute the tests across layers (${LAYERS.join(", ")}). Shares are percentages and add up to exactly 100.
-- Prefer the test pyramid: most checks at the lowest layer that can catch the defect. Keep e2e at or below 30%.
+- Choose the shape that fits the architecture and say why in the first pattern: a pyramid for logic-heavy code,
+  a honeycomb (most tests at the API/integration level) for services and APIs, a trophy for front ends.
+- In every shape, test each behavior at the lowest layer that can catch the defect. Keep e2e at or below 30%.
 - The UI automation framework is Playwright with TypeScript.
 - Name the patterns (Page Object Model, fixtures, test data builders, API seeding...) and why.
 - Describe test data strategy, environments, CI stages in run order, and a folder structure (as a tree).
