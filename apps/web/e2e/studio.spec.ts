@@ -62,6 +62,14 @@ test("step by step, the crew waits at the gate for a human decision", async ({ p
   await expect(page.getByRole("status")).toContainText("Stopped at the gate");
 });
 
+test("the Test Designer shows the traceability matrix", async ({ page }) => {
+  await page.goto("/modules/test-cases");
+  await page.getByRole("button", { name: "Run Test Designer" }).click();
+  const matrix = page.getByTestId("traceability-matrix");
+  await expect(matrix).toBeVisible();
+  await expect(matrix.getByRole("row", { name: /US-02/ })).toContainText("TC-03");
+});
+
 test("the API rejects an unknown agent", async ({ request }) => {
   const res = await request.post("/api/agents/fortune-teller", { data: { requirement: "x" } });
   expect(res.status()).toBe(404);

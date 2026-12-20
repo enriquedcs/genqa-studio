@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useState } from "react";
 import type { AgentRun } from "@genqa/core";
 import { RunCard } from "@/components/ArtifactView";
+import { MatrixFor } from "@/components/Traceability";
 import { MODULES, SAMPLE_FAILURE, SAMPLE_REQUIREMENT, moduleBySlug } from "@/lib/modules";
 
 export default function ModulePage() {
@@ -96,6 +97,7 @@ export default function ModulePage() {
         )}
 
         {mine && <RunCard run={mine} title={mod.title} />}
+        {mine?.agentId === "test-designer" && <MatrixFor runs={runs} />}
         {earlier.length > 0 && (
           <details className="earlier">
             <summary>Artifacts this agent built on ({earlier.length})</summary>

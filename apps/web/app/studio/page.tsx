@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { AgentId, AgentRun, PipelineArtifacts, PipelineEvent } from "@genqa/core";
 import { RunCard } from "@/components/ArtifactView";
+import { MatrixFor } from "@/components/Traceability";
 import { MODULES, SAMPLE_FAILURE, SAMPLE_REQUIREMENT, moduleByAgent } from "@/lib/modules";
 
 type StageState = "pending" | "running" | "done" | "approved" | "rejected" | "failed";
@@ -224,6 +225,7 @@ export default function StudioPage() {
               </div>
             )}
             {current ? <RunCard run={current} title={moduleByAgent(current.agentId)!.title} /> : <p className="muted">Waiting for the first agent…</p>}
+            {current?.agentId === "test-designer" && <MatrixFor runs={runs} />}
           </div>
         </section>
       )}
