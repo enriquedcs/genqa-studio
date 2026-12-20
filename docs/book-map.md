@@ -12,7 +12,7 @@ Each chapter teaches one testing fundamental the way a senior tester does it, th
 | 4 | From Requirement to Testable Stories | User stories, Given/When/Then, risk analysis | `agents/requirements-analyst.ts` |
 | 5 | Static Testing: Finding Bugs Before Code | Reviews, ambiguity, testability | `agents/static-tester.ts` |
 | **Part 3 — Designing the Testing** | | | |
-| 6 | Test Architecture and the Test Pyramid | Layers, tooling, patterns, environments, CI | `agents/test-architect.ts` |
+| 6 | Test Architecture: Choosing the Shape of Your Suite | Layers, the pyramid and its alternatives (trophy, honeycomb), tooling, patterns, environments, CI | `agents/test-architect.ts` |
 | 7 | Risk-Based Test Planning | Scope, priorities, entry and exit criteria | `agents/test-planner.ts` |
 | 8 | Test Design Techniques | EP, BVA, decision tables, state transitions, traceability | `agents/test-designer.ts` |
 | **Part 4 — Automation and Feedback** | | | |
