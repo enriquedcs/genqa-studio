@@ -45,6 +45,10 @@ Use a real model by changing `.env.local` (copy it to `apps/web/.env.local` for 
 | OpenAI or any compatible API | `GENQA_PROVIDER=openai`, `OPENAI_API_KEY=...`, optional `OPENAI_BASE_URL` |
 | Local model | `GENQA_PROVIDER=ollama`, `GENQA_MODEL=qwen2.5-coder:7b` |
 
+### One-page test plan
+
+Open **One-page plan** (`/plan`), give the base only you know (project, release, dates, who approves, what you will test, notes), and the crew drafts a risk-based plan that fits on one page. Review it, tick the approval box, and export it as **Word (.docx)**, **PDF** (print, then Save as PDF) or **Markdown**. Open questions and every static finding are listed, so none gets lost.
+
 ### From the terminal
 
 ```bash

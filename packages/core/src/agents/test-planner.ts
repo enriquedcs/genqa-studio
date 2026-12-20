@@ -7,6 +7,8 @@ export interface PlanInput {
   analysis: RequirementsAnalysis;
   architecture: TestArchitecture;
   staticReview?: StaticReview;
+  /** The test lead's notes on what will be tested: scope, priorities, constraints. */
+  context?: string;
 }
 
 export const testPlanner: AgentDefinition<PlanInput, TestPlan> = {
@@ -22,6 +24,8 @@ Rules:
 - Open static-testing findings belong in entryCriteria (they must be answered before testing starts).
 - Exit criteria are measurable (pass rates, open defects by severity, coverage of P1 risks).
 - Roles include the human test lead who approves the agents' work.
+- If the test lead gives notes on what will be tested, follow them for scope and approach; never contradict them silently.
+- Do not decide open questions. Keep them out of inScope and outOfScope, and say they are pending.
 Return JSON:
 {"objective": string, "inScope": [string], "outOfScope": [string], "approach": string,
  "riskPriorities": [{"riskId": "R-01", "priority": "P1"|"P2"|"P3", "rationale": string}],
@@ -33,6 +37,7 @@ Return JSON:
       section("Feature analysis", input.analysis),
       section("Test architecture", input.architecture),
       input.staticReview ? section("Static review findings", input.staticReview) : "",
+      input.context ? section("Test lead's notes on what we will test", input.context) : "",
     ]
       .filter(Boolean)
       .join("\n\n"),

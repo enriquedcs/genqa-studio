@@ -20,6 +20,8 @@ export async function POST(request: Request) {
     failures?: FailedRun[];
     stopAfter?: AgentId;
     previous?: PipelineArtifacts;
+    /** Project context and the test lead's notes on what will be tested. */
+    context?: string;
   };
   if (body.stopAfter && !STAGES.includes(body.stopAfter)) {
     return Response.json({ error: `Unknown stage: ${body.stopAfter}` }, { status: 400 });
@@ -48,6 +50,7 @@ export async function POST(request: Request) {
           failures: body.failures,
           stopAfter: body.stopAfter,
           previous: body.previous,
+          context: body.context,
         });
       } catch (err) {
         send({ type: "pipeline-finished", status: "failed", artifacts: {} });

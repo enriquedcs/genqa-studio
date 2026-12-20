@@ -70,6 +70,34 @@ test("the Test Designer shows the traceability matrix", async ({ page }) => {
   await expect(matrix.getByRole("row", { name: /US-02/ })).toContainText("TC-03");
 });
 
+test("the one-page plan exports only after review, as Markdown and Word", async ({ page }) => {
+  await page.goto("/plan");
+  await page.getByLabel("Project or feature").fill("Login");
+  await page.getByLabel("Release or version").fill("2.4");
+  await page.getByLabel("Test lead who approves").fill("Ana López");
+  await page.getByLabel("What we will test").fill("Lockout and sessions first; web only");
+  await page.getByRole("button", { name: "Generate plan" }).click();
+
+  const preview = page.getByTestId("plan-preview");
+  await expect(preview).toContainText("Test plan: Login");
+  await expect(preview).toContainText("Lockout and sessions first; web only");
+  await expect(preview).toContainText("ST-C01");
+
+  const exportButton = page.getByRole("button", { name: "Export plan" });
+  await expect(exportButton).toBeDisabled();
+  await page.getByLabel("I reviewed this plan with my team and approve it for export").check();
+
+  await page.getByLabel("Export format").selectOption("md");
+  const md = await Promise.all([page.waitForEvent("download"), exportButton.click()]).then(([d]) => d);
+  expect(md.suggestedFilename()).toBe("login-test-plan.md");
+  const text = await md.createReadStream().then(async (s) => { let t = ""; for await (const c of s) t += c; return t; });
+  expect(text).toContain("Reviewed and approved by **Ana López**");
+
+  await page.getByLabel("Export format").selectOption("docx");
+  const docx = await Promise.all([page.waitForEvent("download"), exportButton.click()]).then(([d]) => d);
+  expect(docx.suggestedFilename()).toBe("login-test-plan.docx");
+});
+
 test("the API rejects an unknown agent", async ({ request }) => {
   const res = await request.post("/api/agents/fortune-teller", { data: { requirement: "x" } });
   expect(res.status()).toBe(404);
