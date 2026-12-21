@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import type { AgentId, AgentRun, PipelineArtifacts, PipelineEvent } from "@genqa/core";
-import { RunCard } from "@/components/ArtifactView";
+import { RunCard, totalTokens } from "@/components/ArtifactView";
 import { MatrixFor } from "@/components/Traceability";
 import { MODULES, SAMPLE_FAILURE, SAMPLE_REQUIREMENT, moduleByAgent } from "@/lib/modules";
 
@@ -174,6 +174,15 @@ export default function StudioPage() {
               Run pipeline
             </button>
             {provider && <p className="muted small">Provider: {provider}</p>}
+            {runs.length > 0 && (() => {
+              const t = totalTokens(runs);
+              return (
+                <p className="muted small" data-testid="token-total">
+                  Tokens so far: {t.input.toLocaleString("en-US")} in → {t.output.toLocaleString("en-US")} out
+                  {t.cached ? ` · ${t.cached} answer${t.cached > 1 ? "s" : ""} from cache` : ""}
+                </p>
+              );
+            })()}
             {status && (
               <p className="status" role="status">
                 {status}

@@ -409,7 +409,7 @@ export function RunCard({ run, title }: { run: AgentRun<unknown>; title: string 
       <header className="panel-head">
         <h3>{title}</h3>
         <span className="muted small">
-          {run.model} · {run.durationMs} ms{run.attempts > 1 ? ` · ${run.attempts} attempts` : ""}
+          {run.model} · {run.durationMs} ms{run.attempts > 1 ? ` · ${run.attempts} attempts` : ""} · {tokenLabel(run)}
         </span>
       </header>
       <ArtifactView agentId={run.agentId} output={run.output} />
@@ -419,5 +419,20 @@ export function RunCard({ run, title }: { run: AgentRun<unknown>; title: string 
         <pre className="code">{JSON.stringify(run.output, null, 2)}</pre>
       </details>
     </section>
+  );
+}
+
+/** "1,234 → 567 tokens", or "cached · 0 tokens" when the answer cost nothing. */
+export function tokenLabel(run: Pick<AgentRun<unknown>, "usage" | "cached">): string {
+  if (run.cached) return "cached · 0 tokens";
+  if (!run.usage) return "tokens n/a";
+  return `${run.usage.inputTokens.toLocaleString("en-US")} → ${run.usage.outputTokens.toLocaleString("en-US")} tokens`;
+}
+
+/** Total tokens of several runs, for the Studio's status line. */
+export function totalTokens(runs: AgentRun<unknown>[]) {
+  return runs.reduce(
+    (t, r) => ({ input: t.input + (r.usage?.inputTokens ?? 0), output: t.output + (r.usage?.outputTokens ?? 0), cached: t.cached + (r.cached ? 1 : 0) }),
+    { input: 0, output: 0, cached: 0 },
   );
 }

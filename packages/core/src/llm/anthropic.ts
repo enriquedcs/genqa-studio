@@ -24,7 +24,7 @@ export class AnthropicProvider implements LLMProvider {
       this.name,
       `${this.baseUrl}/v1/messages`,
       {
-        model: this.model,
+        model: req.model ?? this.model,
         max_tokens: req.maxTokens ?? 4096,
         temperature: req.temperature ?? 0.2,
         system,
@@ -38,7 +38,7 @@ export class AnthropicProvider implements LLMProvider {
       .join("");
     return {
       text,
-      model: data.model ?? this.model,
+      model: data.model ?? req.model ?? this.model,
       usage: data.usage
         ? { inputTokens: data.usage.input_tokens, outputTokens: data.usage.output_tokens }
         : undefined,

@@ -22,7 +22,7 @@ export class OpenAIProvider implements LLMProvider {
       this.name,
       `${this.baseUrl}/chat/completions`,
       {
-        model: this.model,
+        model: req.model ?? this.model,
         temperature: req.temperature ?? 0.2,
         max_tokens: req.maxTokens ?? 4096,
         response_format: req.json ? { type: "json_object" } : undefined,
@@ -35,7 +35,7 @@ export class OpenAIProvider implements LLMProvider {
     );
     return {
       text: data.choices?.[0]?.message?.content ?? "",
-      model: data.model ?? this.model,
+      model: data.model ?? req.model ?? this.model,
       usage: data.usage
         ? { inputTokens: data.usage.prompt_tokens, outputTokens: data.usage.completion_tokens }
         : undefined,

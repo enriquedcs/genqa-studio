@@ -45,6 +45,17 @@ Use a real model by changing `.env.local` (copy it to `apps/web/.env.local` for 
 | OpenAI or any compatible API | `GENQA_PROVIDER=openai`, `OPENAI_API_KEY=...`, optional `OPENAI_BASE_URL` |
 | Local model | `GENQA_PROVIDER=ollama`, `GENQA_MODEL=qwen2.5-coder:7b` |
 
+### Keeping costs low
+
+GenQA Studio is built to spend as few tokens as possible with a paid model:
+
+- **Cache (on by default).** The same question to the same model is answered from memory at no cost, so re-running a module or a stage you already ran is free. Turn it off with `GENQA_CACHE=off`.
+- **Step by step reuses approved work.** Earlier agents are never run again after you approve them.
+- **Compact prompts.** Artifacts travel as compact JSON (about 15% fewer input tokens for the whole crew on the login example).
+- **A model per agent.** Give simple, structured agents a cheaper model and keep a stronger one where judgment matters, e.g. `GENQA_MODEL_STATIC_TESTER=<cheaper model>` (any agent: `GENQA_MODEL_<AGENT_ID>` in upper case with `_`).
+- **Local models cost nothing.** `GENQA_PROVIDER=ollama` keeps every token, and every requirement, on your machine.
+- **You can see the spend.** Every result card shows its tokens (or `cached · 0 tokens`), and the Studio shows the running total.
+
 ### One-page test plan
 
 Open **One-page plan** (`/plan`), give the base only you know (project, release, dates, who approves, what you will test, notes), and the crew drafts a risk-based plan that fits on one page. Review it, tick the approval box, and export it as **Word (.docx)**, **PDF** (print, then Save as PDF) or **Markdown**. Open questions and every static finding are listed, so none gets lost.

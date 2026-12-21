@@ -15,12 +15,16 @@ export interface CompletionRequest {
   json?: boolean;
   temperature?: number;
   maxTokens?: number;
+  /** Use this model instead of the provider's default (set per agent by ModelRouter). */
+  model?: string;
 }
 
 export interface CompletionResponse {
   text: string;
   model: string;
   usage?: { inputTokens: number; outputTokens: number };
+  /** True when the answer came from the cache and cost nothing. */
+  cached?: boolean;
 }
 
 export interface LLMProvider {

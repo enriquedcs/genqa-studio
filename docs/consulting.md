@@ -32,3 +32,11 @@ Each run writes `out/<feature>/report.md` (share it after you review it), `artif
 
 ## Improvements made for a client
 Generic improvements (a new check, a better prompt) go back to the public repo as a pull request, without client data. Client-specific rules live in the client's `context.md`.
+
+## Keeping costs low with clients
+
+- Start every engagement on the mock or a local model to set up the workspace; switch to a paid model only for the real runs.
+- Leave the cache on (`GENQA_CACHE=on`, the default): re-running a stage while you iterate with the client costs nothing.
+- Use step by step in the Studio: approved stages are reused, never paid twice.
+- Route models per agent with `GENQA_MODEL_<AGENT_ID>`: a cheaper model for structured agents, a stronger one where judgment matters.
+- Every result card shows its tokens, and the Studio shows the total: use it to quote the cost of a run to the client.

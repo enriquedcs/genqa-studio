@@ -38,6 +38,8 @@ export interface AgentRun<O> {
   model: string;
   durationMs: number;
   usage?: { inputTokens: number; outputTokens: number };
+  /** True when every model answer for this run came from the cache. */
+  cached?: boolean;
 }
 
 export interface RunOptions {
@@ -65,6 +67,7 @@ export async function runAgent<I, O>(
   let prompt = basePrompt;
   let lastError: unknown;
   const usage = { inputTokens: 0, outputTokens: 0 };
+  let allCached = true;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const response = await llm.complete({
@@ -74,6 +77,7 @@ export async function runAgent<I, O>(
       json: true,
       temperature: options.temperature,
     });
+    if (!response.cached) allCached = false;
     if (response.usage) {
       usage.inputTokens += response.usage.inputTokens;
       usage.outputTokens += response.usage.outputTokens;
@@ -91,6 +95,7 @@ export async function runAgent<I, O>(
         model: response.model,
         durationMs: Date.now() - started,
         usage: usage.inputTokens || usage.outputTokens ? usage : undefined,
+        cached: allCached || undefined,
       };
     } catch (err) {
       lastError = err;
@@ -107,7 +112,8 @@ export async function runAgent<I, O>(
 
 /** Helpers to build readable prompts from earlier artifacts. */
 export function section(title: string, value: unknown): string {
-  const body = typeof value === "string" ? value : JSON.stringify(value, null, 2);
+  // Compact JSON: models read it just as well, and indentation costs tokens.
+  const body = typeof value === "string" ? value : JSON.stringify(value);
   return `## ${title}\n${body}`;
 }
 

@@ -51,6 +51,7 @@ test("step by step, the crew waits at the gate for a human decision", async ({ p
   await expect(page.getByTestId("stage-requirements-analyst")).toHaveAttribute("data-state", "done");
   await expect(page.getByTestId("stage-static-tester")).toHaveAttribute("data-state", "pending");
 
+  await expect(page.getByTestId("token-total")).toContainText("Tokens so far");
   await gate.getByRole("button", { name: "Approve and continue" }).click();
   await expect(page.getByTestId("stage-requirements-analyst")).toHaveAttribute("data-state", "approved");
   await expect(page.getByTestId("stage-static-tester")).toHaveAttribute("data-state", "done");
