@@ -64,6 +64,8 @@ Open **One-page plan** (`/plan`), give the base only you know (project, release,
 
 ```bash
 npm run pipeline -- ../../examples/requirements/login.md --out ./out
+# stop after every agent and approve its work before the next one runs:
+# npm run pipeline -- ../../examples/requirements/login.md --gate
 # with client context and failed CI runs:
 # npm run pipeline -- req.md --context context.md --failures failures.json --stop-after test-designer
 ```
