@@ -45,7 +45,13 @@ const failures: FailedRun[] | undefined = values.failures ? JSON.parse(await rea
 const out = resolve(values.out ?? process.env.GENQA_OUT_DIR ?? "out");
 
 const llm = createProvider();
-console.log(`Provider: ${llm.name}${values.gate ? " · human gate after every agent" : ""}\n`);
+const engine = [
+  `Provider: ${llm.name}`,
+  llm.name === "mock" ? "" : `model: ${process.env.GENQA_MODEL || "default"}`,
+  llm.name === "mock" ? "" : `cache: ${(process.env.GENQA_CACHE ?? "on").toLowerCase() === "off" ? "off" : "on"}`,
+  values.gate ? "human gate after every agent" : "",
+].filter(Boolean);
+console.log(engine.join(" · ") + "\n");
 
 // The human gate: nothing moves forward without a person's yes.
 const terminal = values.gate ? createInterface({ input: process.stdin, terminal: false }) : undefined;

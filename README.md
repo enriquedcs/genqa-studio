@@ -53,6 +53,7 @@ GenQA Studio is built to spend as few tokens as possible with a paid model:
 - **Step by step reuses approved work.** Earlier agents are never run again after you approve them.
 - **Compact prompts.** Artifacts travel as compact JSON (about 15% fewer input tokens for the whole crew on the login example).
 - **A model per agent.** Give simple, structured agents a cheaper model and keep a stronger one where judgment matters, e.g. `GENQA_MODEL_STATIC_TESTER=<cheaper model>` (any agent: `GENQA_MODEL_<AGENT_ID>` in upper case with `_`).
+- **Comparing models?** Turn the cache off (`GENQA_CACHE=off`) so every run really asks the model; the terminal prints the provider, model and cache on its first line.
 - **Local models cost nothing.** `GENQA_PROVIDER=ollama` keeps every token, and every requirement, on your machine.
 - **You can see the spend.** Every result card shows its tokens (or `cached · 0 tokens`), and the Studio shows the running total.
 
