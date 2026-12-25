@@ -98,6 +98,11 @@ export default function ModulePage() {
 
         {mine && <RunCard run={mine} title={mod.title} />}
         {mine?.agentId === "test-designer" && <MatrixFor runs={runs} />}
+        {mine?.agentId === "test-planner" && (
+          <p className="muted">
+            Need it as a document? <Link href="/plan">Export a one-page plan</Link> in Word, PDF or Markdown.
+          </p>
+        )}
         {earlier.length > 0 && (
           <details className="earlier">
             <summary>Artifacts this agent built on ({earlier.length})</summary>

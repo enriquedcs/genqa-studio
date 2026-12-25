@@ -20,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </Link>
           <div className="nav-links">
             <Link href="/studio">Studio</Link>
+            <Link href="/plan">One-page plan</Link>
             <Link href="/modules/requirements">Modules</Link>
             <a href="https://github.com/enriquedcs/genqa-studio" target="_blank" rel="noreferrer">
               GitHub

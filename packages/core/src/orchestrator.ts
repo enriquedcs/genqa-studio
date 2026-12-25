@@ -140,6 +140,7 @@ export class Orchestrator {
           analysis: a,
           architecture: artifacts.architecture,
           staticReview: artifacts.staticReview,
+          context: input.context,
         }));
       if (!r.ok) return fail(r);
       artifacts.plan = r.output;
