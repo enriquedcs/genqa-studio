@@ -7,7 +7,6 @@ export default function Home() {
   return (
     <>
       <section className="hero">
-        <p className="eyebrow">Software testing fundamentals × multi-agent AI</p>
         <h1>
           The whole testing lifecycle,
           <br />
@@ -25,37 +24,33 @@ export default function Home() {
             Try one module
           </Link>
         </div>
-        <ul className="facts" aria-label="At a glance">
-          <li>
-            <b>8</b> agents
-          </li>
-          <li>
-            <b>1</b> human gate after each
-          </li>
-          <li>
-            <b>0</b> API keys to start
-          </li>
-        </ul>
+        <p className="muted small hero-note">Runs with the built-in mock model: no API key needed to try it.</p>
       </section>
 
-      <section>
-        <h2>The crew</h2>
+      <section aria-labelledby="crew-title">
+        <h2 id="crew-title">The crew</h2>
+        <p className="muted section-intro">
+          Eight agents, in the order of the testing lifecycle. After each one, the crew stops until you approve its work.
+        </p>
         <ol className="lifecycle" aria-label="Testing lifecycle">
           {MODULES.map((m, i) => (
             <li key={m.slug}>
               <Link href={`/modules/${m.slug}`} className="module-card" data-testid={`module-${m.slug}`}>
-                <span className="card-top">
-                  <span className="icon-tile">
-                    <AgentIcon agentId={m.agentId} size={22} />
-                  </span>
-                  <span className="step-no" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                <span className="step-no" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="eyebrow">{m.lifecycle}</span>
-                <h3>{m.title}</h3>
-                <p>{m.tagline}</p>
-                <span className="chapter">Book · Chapter {m.chapter}</span>
+                <span className="icon-tile">
+                  <AgentIcon agentId={m.agentId} size={22} />
+                </span>
+                <span className="card-body">
+                  <h3>{m.title}</h3>
+                  <span className="lifecycle-label">{m.lifecycle}</span>
+                  <p>{m.tagline}</p>
+                </span>
+                <span className="chapter">
+                  Chapter {m.chapter}
+                  <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                </span>
               </Link>
             </li>
           ))}
@@ -64,30 +59,18 @@ export default function Home() {
 
       <section className="principles" aria-label="How every run works">
         <div>
-          <span className="principle-icon">
-            <Sparkle size={22} weight="duotone" aria-hidden="true" />
-          </span>
-          <h3>
-            <span className="step-no">1</span> AI drafts
-          </h3>
+          <Sparkle size={24} weight="duotone" aria-hidden="true" className="principle-icon" />
+          <h3>AI drafts</h3>
           <p>Each agent drafts one artifact of the testing lifecycle as structured JSON.</p>
         </div>
         <div>
-          <span className="principle-icon">
-            <CheckSquareOffset size={22} weight="duotone" aria-hidden="true" />
-          </span>
-          <h3>
-            <span className="step-no">2</span> Code verifies
-          </h3>
+          <CheckSquareOffset size={24} weight="duotone" aria-hidden="true" className="principle-icon" />
+          <h3>Code verifies</h3>
           <p>Traceability, the test pyramid, quality gates and evidence are verified by code, not by the model.</p>
         </div>
         <div>
-          <span className="principle-icon">
-            <UserCheck size={22} weight="duotone" aria-hidden="true" />
-          </span>
-          <h3>
-            <span className="step-no">3</span> You sign off
-          </h3>
+          <UserCheck size={24} weight="duotone" aria-hidden="true" className="principle-icon" />
+          <h3>You sign off</h3>
           <p>You review, edit and approve. The test lead is still the one who signs the release.</p>
         </div>
       </section>

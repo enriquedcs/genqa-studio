@@ -159,7 +159,6 @@ export default function StudioPage() {
   return (
     <>
       <section>
-        <p className="eyebrow">Studio</p>
         <h1>Run the whole crew</h1>
         <div className="two">
           <label className="field">

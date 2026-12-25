@@ -106,7 +106,6 @@ export default function PlanPage() {
   return (
     <>
       <section className="no-print">
-        <p className="eyebrow">One-page plan</p>
         <h1>A test plan people actually read</h1>
         <p className="muted">
           Give the crew the base only you know. It drafts a risk-based plan on one page; you review it, approve it and export it as

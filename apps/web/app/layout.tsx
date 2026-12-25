@@ -23,7 +23,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span className="logo" aria-hidden="true">
               <Check size={18} weight="bold" />
             </span>
-            GenQA <b>Studio</b>
+            <span className="brand-name">
+              GenQA <b>Studio</b>
+            </span>
           </Link>
           <NavLinks />
         </nav>

@@ -76,15 +76,15 @@ export default function ModulePage() {
       </aside>
 
       <section>
-        <p className="eyebrow">
-          {mod.lifecycle} · Book chapter {mod.chapter}
-        </p>
         <h1>
           <span className="title-icon">
             <AgentIcon agentId={mod.agentId} size={28} />
           </span>
           {mod.title}
         </h1>
+        <p className="meta">
+          <span className="lifecycle-label">{mod.lifecycle}</span> · Book chapter {mod.chapter}
+        </p>
         <p className="lead">{mod.tagline}</p>
 
         {mod.input === "failure" ? (
