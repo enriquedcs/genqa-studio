@@ -5,6 +5,8 @@ import { Checker } from "../validate";
 export interface StaticTestingInput {
   requirement: string;
   analysis: RequirementsAnalysis;
+  /** Project context: domain, policies, past incidents. Lets the review find contradictions between documents. */
+  context?: string;
 }
 
 /**
@@ -51,13 +53,21 @@ Look for:
 - missing: cases the requirement forgets (errors, limits, permissions, empty states, concurrency),
 - contradiction: two statements that cannot both be true,
 - untestable: statements with no observable, measurable outcome.
+Also review the analysis: flag behavior it adds that the requirement does not state.
+If project context is given, check the requirement against it (policies, other documents).
 For every finding give a concrete suggestion that would make it testable.
 Score testability from 0 (cannot test) to 100 (every statement is verifiable).
 Return JSON:
 {"testabilityScore": number, "findings": [{"id": "ST-01", "type": "ambiguity"|"missing"|"contradiction"|"untestable", "reference": string, "issue": string, "suggestion": string}]}`,
 
   buildPrompt: (input) =>
-    [section("Original requirement", input.requirement), section("Analysis", input.analysis)].join("\n\n"),
+    [
+      section("Original requirement", input.requirement),
+      section("Analysis", input.analysis),
+      input.context ? section("Project context", input.context) : "",
+    ]
+      .filter(Boolean)
+      .join("\n\n"),
 
   parse(data) {
     const c = new Checker();

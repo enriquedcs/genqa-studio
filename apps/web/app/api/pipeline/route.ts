@@ -1,5 +1,6 @@
 import { Orchestrator, createProvider } from "@genqa/core";
-import type { FailedRun, PipelineEvent } from "@genqa/core";
+import { STAGES } from "@genqa/core";
+import type { AgentId, FailedRun, PipelineArtifacts, PipelineEvent } from "@genqa/core";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -7,13 +8,22 @@ export const dynamic = "force-dynamic";
 /**
  * Run the whole crew and stream its progress as NDJSON (one event per line),
  * so the studio can show each agent finishing in real time.
+ *
+ * Step by step: send `stopAfter` with the next stage and `previous` with the
+ * artifacts the person already approved. Only that stage runs; the studio then
+ * waits at the gate for Approve or Reject.
  */
 export async function POST(request: Request) {
   const body = (await request.json().catch(() => ({}))) as {
     requirement?: string;
     techStack?: string;
     failures?: FailedRun[];
+    stopAfter?: AgentId;
+    previous?: PipelineArtifacts;
   };
+  if (body.stopAfter && !STAGES.includes(body.stopAfter)) {
+    return Response.json({ error: `Unknown stage: ${body.stopAfter}` }, { status: 400 });
+  }
   if (!body.requirement?.trim()) {
     return Response.json({ error: "requirement is required" }, { status: 400 });
   }
@@ -36,6 +46,8 @@ export async function POST(request: Request) {
           requirement: body.requirement!,
           techStack: body.techStack,
           failures: body.failures,
+          stopAfter: body.stopAfter,
+          previous: body.previous,
         });
       } catch (err) {
         send({ type: "pipeline-finished", status: "failed", artifacts: {} });

@@ -30,6 +30,11 @@ export interface PipelineInput {
   failures?: FailedRun[];
   /** Run only up to this agent (inclusive). */
   stopAfter?: AgentId;
+  /**
+   * Artifacts a person already approved. Their stages are not run again, so a
+   * step-by-step studio can run one stage, wait at the gate, and continue.
+   */
+  previous?: PipelineArtifacts;
 }
 
 export interface PipelineArtifacts {
@@ -109,56 +114,68 @@ export class Orchestrator {
     const has = (id: AgentId) => stages.includes(id);
     const fail = (r: { stopped: boolean }) => finish(r.stopped ? "stopped" : "failed");
 
-    const analysis = await step(requirementsAnalyst, { requirement: input.requirement, context: input.context });
+    const prev = input.previous ?? {};
+    // A stage whose artifact was already approved is reused, not run again.
+    const reuse = <O>(output: O | undefined) => (output === undefined ? undefined : { ok: true as const, output });
+
+    const analysis = reuse(prev.analysis) ?? (await step(requirementsAnalyst, { requirement: input.requirement, context: input.context }));
     if (!analysis.ok) return fail(analysis);
     const a = analysis.output;
     artifacts.analysis = a;
 
     if (has("static-tester")) {
-      const r = await step(staticTester, { requirement: input.requirement, analysis: a });
+      const r = reuse(prev.staticReview) ?? (await step(staticTester, { requirement: input.requirement, analysis: a, context: input.context }));
       if (!r.ok) return fail(r);
       artifacts.staticReview = r.output;
     }
     if (has("test-architect")) {
-      const r = await step(testArchitect, { analysis: a, techStack: input.techStack });
+      const r = reuse(prev.architecture) ?? (await step(testArchitect, { analysis: a, techStack: input.techStack }));
       if (!r.ok) return fail(r);
       artifacts.architecture = r.output;
     }
     if (has("test-planner") && artifacts.architecture) {
-      const r = await step(testPlanner, {
-        analysis: a,
-        architecture: artifacts.architecture,
-        staticReview: artifacts.staticReview,
-      });
+      const r =
+        reuse(prev.plan) ??
+        (await step(testPlanner, {
+          analysis: a,
+          architecture: artifacts.architecture,
+          staticReview: artifacts.staticReview,
+        }));
       if (!r.ok) return fail(r);
       artifacts.plan = r.output;
     }
     if (has("test-designer") && artifacts.plan) {
-      const r = await step(testDesigner, { analysis: a, plan: artifacts.plan });
+      const r = reuse(prev.suite) ?? (await step(testDesigner, { analysis: a, plan: artifacts.plan }));
       if (!r.ok) return fail(r);
       artifacts.suite = r.output;
     }
     if (has("automation-engineer") && artifacts.suite) {
-      const r = await step(automationEngineer, {
-        analysis: a,
-        suite: artifacts.suite,
-        architecture: artifacts.architecture,
-        baseUrl: input.baseUrl,
-      });
+      const r =
+        reuse(prev.automation) ??
+        (await step(automationEngineer, {
+          analysis: a,
+          suite: artifacts.suite,
+          architecture: artifacts.architecture,
+          baseUrl: input.baseUrl,
+        }));
       if (!r.ok) return fail(r);
       artifacts.automation = r.output;
     }
     if (has("peer-reviewer") && artifacts.suite) {
-      const r = await step(peerReviewer, {
-        analysis: a,
-        suite: artifacts.suite,
-        plan: artifacts.plan,
-        automation: artifacts.automation,
-      });
+      const r =
+        reuse(prev.review) ??
+        (await step(peerReviewer, {
+          analysis: a,
+          suite: artifacts.suite,
+          plan: artifacts.plan,
+          automation: artifacts.automation,
+        }));
       if (!r.ok) return fail(r);
       artifacts.review = r.output;
     }
-    if (has("bug-reporter")) {
+    if (has("bug-reporter") && prev.bugs) {
+      artifacts.bugs = prev.bugs;
+    } else if (has("bug-reporter")) {
       artifacts.bugs = [];
       for (const failure of input.failures ?? []) {
         const r = await step(bugReporter, { failure, analysis: a, suite: artifacts.suite });

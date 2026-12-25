@@ -56,4 +56,19 @@ describe("Orchestrator", () => {
     assert.ok(result.artifacts.staticReview);
     assert.equal(result.artifacts.architecture, undefined);
   });
+
+  it("continues from approved artifacts without running them again", async () => {
+    const first = await new Orchestrator(new MockProvider()).run({ requirement, stopAfter: "requirements-analyst" });
+    const events: PipelineEvent[] = [];
+    const second = await new Orchestrator(new MockProvider(), { onEvent: (e) => events.push(e) }).run({
+      requirement,
+      stopAfter: "static-tester",
+      previous: first.artifacts,
+    });
+    const started = events.filter((e) => e.type === "stage-started").map((e) => (e as any).agentId);
+    assert.deepEqual(started, ["static-tester"]);
+    assert.equal(second.runs.length, 1);
+    assert.deepEqual(second.artifacts.analysis, first.artifacts.analysis);
+    assert.ok(second.artifacts.staticReview);
+  });
 });

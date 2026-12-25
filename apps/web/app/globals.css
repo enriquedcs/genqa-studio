@@ -79,6 +79,8 @@ textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 
 .status { color: var(--muted); }
 
 .panel { margin-top: 20px; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.gate { border-color: var(--accent); }
+.gate p { margin: 0 0 12px; }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card { padding: 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
 .card header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
