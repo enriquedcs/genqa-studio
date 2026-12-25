@@ -21,7 +21,7 @@ export class OllamaProvider implements LLMProvider {
       this.name,
       `${this.baseUrl}/api/chat`,
       {
-        model: this.model,
+        model: req.model ?? this.model,
         stream: false,
         format: req.json ? "json" : undefined,
         options: { temperature: req.temperature ?? 0.2 },
@@ -34,7 +34,7 @@ export class OllamaProvider implements LLMProvider {
     );
     return {
       text: data.message?.content ?? "",
-      model: data.model ?? this.model,
+      model: data.model ?? req.model ?? this.model,
       usage:
         data.prompt_eval_count !== undefined
           ? { inputTokens: data.prompt_eval_count, outputTokens: data.eval_count ?? 0 }
