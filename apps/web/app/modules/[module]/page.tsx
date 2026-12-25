@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AgentIcon } from "@/components/AgentIcon";
 import { useParams } from "next/navigation";
 import { useState } from "react";
 import type { AgentRun } from "@genqa/core";
@@ -63,17 +64,27 @@ export default function ModulePage() {
     <div className="module-layout">
       <aside className="sidebar">
         {MODULES.map((m) => (
-          <Link key={m.slug} href={`/modules/${m.slug}`} className={m.slug === slug ? "active" : ""}>
-            <span aria-hidden>{m.icon}</span> {m.title}
+          <Link
+            key={m.slug}
+            href={`/modules/${m.slug}`}
+            className={m.slug === slug ? "active" : ""}
+            aria-current={m.slug === slug ? "page" : undefined}
+          >
+            <AgentIcon agentId={m.agentId} size={18} /> {m.title}
           </Link>
         ))}
       </aside>
 
       <section>
-        <p className="eyebrow">{mod.lifecycle}</p>
         <h1>
-          {mod.icon} {mod.title}
+          <span className="title-icon">
+            <AgentIcon agentId={mod.agentId} size={28} />
+          </span>
+          {mod.title}
         </h1>
+        <p className="meta">
+          <span className="lifecycle-label">{mod.lifecycle}</span> · Book chapter {mod.chapter}
+        </p>
         <p className="lead">{mod.tagline}</p>
 
         {mod.input === "failure" ? (

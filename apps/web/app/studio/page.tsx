@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { AgentIcon } from "@/components/AgentIcon";
 import type { AgentId, AgentRun, PipelineArtifacts, PipelineEvent } from "@genqa/core";
 import { RunCard, totalTokens } from "@/components/ArtifactView";
 import { MatrixFor } from "@/components/Traceability";
@@ -146,11 +147,18 @@ export default function StudioPage() {
   const current = runs.find((r) => r.agentId === selected);
   const visible = MODULES.map((m) => m.agentId).filter((id) => id in stages);
   const icon: Record<StageState, string> = { pending: "", running: "…", done: "✓", approved: "✓", rejected: "✖", failed: "✖" };
+  const stateLabel: Record<StageState, string> = {
+    pending: "waiting",
+    running: "running",
+    done: "done, waiting for you",
+    approved: "approved",
+    rejected: "rejected",
+    failed: "failed",
+  };
 
   return (
     <>
       <section>
-        <p className="eyebrow">Studio</p>
         <h1>Run the whole crew</h1>
         <div className="two">
           <label className="field">
@@ -208,9 +216,12 @@ export default function StudioPage() {
                     data-testid={`stage-${id}`}
                     data-state={state}
                   >
-                    <span aria-hidden>{m.icon}</span>
+                    <AgentIcon agentId={id} size={18} />
                     <span>{m.title}</span>
-                    <span className="state">{icon[state]}</span>
+                    <span className="state" aria-hidden="true">
+                      {icon[state]}
+                    </span>
+                    <span className="sr-only">, {stateLabel[state]}</span>
                   </button>
                 </li>
               );
