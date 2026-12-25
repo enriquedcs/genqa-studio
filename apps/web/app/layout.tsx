@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Check } from "@phosphor-icons/react/dist/ssr";
+import "@fontsource-variable/ibm-plex-sans";
+import "@fontsource-variable/jetbrains-mono";
+import { NavLinks } from "@/components/NavLinks";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,23 +15,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <nav className="nav">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <nav className="nav" aria-label="Main">
           <Link href="/" className="brand">
-            <span className="logo" aria-hidden>
-              ✓
+            <span className="logo" aria-hidden="true">
+              <Check size={18} weight="bold" />
             </span>
             GenQA <b>Studio</b>
           </Link>
-          <div className="nav-links">
-            <Link href="/studio">Studio</Link>
-            <Link href="/plan">One-page plan</Link>
-            <Link href="/modules/requirements">Modules</Link>
-            <a href="https://github.com/enriquedcs/genqa-studio" target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-          </div>
+          <NavLinks />
         </nav>
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
         <footer className="footer">
           AI drafts, code verifies, you sign off. · Companion code for the book.
         </footer>

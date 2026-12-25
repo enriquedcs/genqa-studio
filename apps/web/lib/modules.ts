@@ -8,6 +8,7 @@ export interface StudioModule {
   tagline: string;
   icon: string;
   lifecycle: string; // the testing fundamental this module teaches
+  chapter: number; // the book chapter that teaches it
   input: "requirement" | "failure";
 }
 
@@ -15,6 +16,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "requirements",
     agentId: "requirements-analyst",
+    chapter: 4,
     title: "Requirements Analyst",
     tagline: "Turn a raw requirement into user stories, Given/When/Then criteria and a risk map.",
     icon: "📋",
@@ -24,6 +26,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "static-testing",
     agentId: "static-tester",
+    chapter: 5,
     title: "Static Tester",
     tagline: "Find ambiguity, gaps and contradictions before a single line of code exists.",
     icon: "🔍",
@@ -33,6 +36,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "test-architecture",
     agentId: "test-architect",
+    chapter: 6,
     title: "Test Architect",
     tagline: "Decide the test pyramid, tooling, patterns, data and CI stages.",
     icon: "🏛️",
@@ -42,6 +46,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "test-plan",
     agentId: "test-planner",
+    chapter: 7,
     title: "Test Planner",
     tagline: "A risk-based plan: scope, priorities, entry and exit criteria.",
     icon: "🗺️",
@@ -51,6 +56,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "test-cases",
     agentId: "test-designer",
+    chapter: 8,
     title: "Test Designer",
     tagline: "Test cases from real design techniques, traceable to stories and risks.",
     icon: "🧪",
@@ -60,6 +66,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "automation",
     agentId: "automation-engineer",
+    chapter: 9,
     title: "Automation Engineer",
     tagline: "Playwright + TypeScript tests with Page Objects, checked by quality gates.",
     icon: "🤖",
@@ -69,6 +76,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "peer-review",
     agentId: "peer-reviewer",
+    chapter: 10,
     title: "Peer Reviewer",
     tagline: "A second opinion on test cases and code, like a pull request review.",
     icon: "🧐",
@@ -78,6 +86,7 @@ export const MODULES: StudioModule[] = [
   {
     slug: "bug-reporter",
     agentId: "bug-reporter",
+    chapter: 11,
     title: "Bug Reporter",
     tagline: "Turn a failed test into a clear, reproducible bug report.",
     icon: "🐞",
