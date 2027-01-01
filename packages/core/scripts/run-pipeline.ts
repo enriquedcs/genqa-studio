@@ -39,10 +39,13 @@ if (stopAfter && !isAgentId(stopAfter)) {
   process.exit(1);
 }
 
-const requirement = await readFile(file, "utf8");
-const context = values.context ? await readFile(values.context, "utf8") : undefined;
-const failures: FailedRun[] | undefined = values.failures ? JSON.parse(await readFile(values.failures, "utf8")) : undefined;
-const out = resolve(values.out ?? process.env.GENQA_OUT_DIR ?? "out");
+// npm runs this script from packages/core; resolve paths from where the person typed the command.
+const here = process.env.INIT_CWD || process.cwd();
+const fromHere = (p: string) => resolve(here, p);
+const requirement = await readFile(fromHere(file), "utf8");
+const context = values.context ? await readFile(fromHere(values.context), "utf8") : undefined;
+const failures: FailedRun[] | undefined = values.failures ? JSON.parse(await readFile(fromHere(values.failures), "utf8")) : undefined;
+const out = fromHere(values.out ?? process.env.GENQA_OUT_DIR ?? "out");
 
 const llm = createProvider();
 const engine = [
