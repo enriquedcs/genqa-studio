@@ -165,3 +165,11 @@ describe("static tester context", () => {
     if (!prompt.includes("Project context") || !prompt.includes("8 hours")) throw new Error("context missing from prompt");
   });
 });
+
+it("asRole never repeats the article", async () => {
+  const { asRole } = await import("../src");
+  assert.equal(asRole("a registered user"), "As a registered user");
+  assert.equal(asRole("registered user"), "As a registered user");
+  assert.equal(asRole("As an account owner"), "As an account owner");
+  assert.equal(asRole("administrator"), "As an administrator");
+});
