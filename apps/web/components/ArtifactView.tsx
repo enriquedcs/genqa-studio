@@ -14,6 +14,7 @@ import type {
   TestPlan,
   TestSuite,
 } from "@genqa/core";
+import { splitRole } from "@genqa/core";
 
 export function ChecksList({ checks }: { checks: Check[] }) {
   if (checks.length === 0) return null;
@@ -75,7 +76,7 @@ function Requirements({ a }: { a: RequirementsAnalysis }) {
           <article key={s.id} className="card">
             <span className="tag">{s.id}</span>
             <p>
-              As a <b>{s.asA}</b>, I want <b>{s.iWant}</b>, so that {s.soThat}.
+              {splitRole(s.asA).lead} <b>{splitRole(s.asA).role}</b>, I want <b>{s.iWant}</b>, so that {s.soThat}.
             </p>
             <ul className="criteria">
               {s.acceptanceCriteria.map((c, i) => (

@@ -14,7 +14,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { createInterface } from "node:readline";
 import { parseArgs } from "node:util";
-import { AgentId, FailedRun, Orchestrator, PipelineArtifacts, createProvider, isAgentId } from "../src";
+import { AgentId, FailedRun, Orchestrator, PipelineArtifacts, createProvider, isAgentId, asRole } from "../src";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -108,7 +108,7 @@ function toMarkdown(a: PipelineArtifacts, status: string): string {
   if (a.analysis) {
     lines.push("## User stories", "");
     for (const s of a.analysis.userStories) {
-      lines.push(`**${s.id}.** As a ${s.asA}, I want ${s.iWant}, so that ${s.soThat}.`, ...s.acceptanceCriteria.map((c) => `- ${c}`), "");
+      lines.push(`**${s.id}.** ${asRole(s.asA)}, I want ${s.iWant}, so that ${s.soThat}.`, ...s.acceptanceCriteria.map((c) => `- ${c}`), "");
     }
     lines.push("## Risks", "", "| Id | Risk | Exposure |", "|---|---|---|");
     for (const r of a.analysis.risks) lines.push(`| ${r.id} | ${r.description} | ${r.likelihood * r.impact} |`);
